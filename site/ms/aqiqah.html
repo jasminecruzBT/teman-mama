@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ibunga (dahulu Teman Mama)</title>
+<link rel="canonical" href="https://ibunga.my/ms/aqiqah.html">
+<noscript><meta http-equiv="refresh" content="0;url=https://ibunga.my/ms/aqiqah.html"></noscript>
+<script>(function () {
+  var NEW = "https://ibunga.my", P = "/teman-mama";
+  var path = location.pathname;
+  if (path.indexOf(P) === 0) path = path.slice(P.length);
+  if (!path) path = "/";
+  var target = NEW + path + location.search, anchor = location.hash.replace(/^#/, "");
+  function go(payload) {
+    location.replace(target + "#tm-move=" + payload + (anchor ? "&a=" + encodeURIComponent(anchor) : ""));
+  }
+  function b64(bytes) {
+    var s = "";
+    for (var i = 0; i < bytes.length; i += 32768) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  var data = {}, n = 0;
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (/^tm_/.test(k)) { data[k] = localStorage.getItem(k); n++; }
+    }
+  } catch (e) { /* storage blocked: go without data */ }
+  // the old front page goes straight to her language (the new front page can't see her saved language yet)
+  if (path === "/" && /^(en|ms)$/.test(data.tm_lang || "")) target = NEW + "/" + data.tm_lang + "/index.html" + location.search;
+  if (!n) { go(""); return; }
+  try {
+    var raw = new TextEncoder().encode(JSON.stringify(data));
+    if (window.CompressionStream) {
+      new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer()
+        .then(function (buf) { go("z" + b64(new Uint8Array(buf))); }, function () { go("j" + b64(raw)); });
+    } else go("j" + b64(raw));
+  } catch (e) { go(""); }
+})();</script>
+<style>body{font-family:system-ui,-apple-system,sans-serif;background:#fbf8f6;color:#2b2230;margin:0;padding:56px 24px;text-align:center;line-height:1.5}
+a{color:#b8325e;font-weight:700}p{margin:0 0 10px}.s{color:#6f6475;font-size:.95rem}</style>
+</head>
+<body>
+<p style="font-size:2.2rem;margin:0 0 8px">🌸</p>
+<p>Teman Mama kini <b>Ibunga</b>. Membawa anda ke <a href="https://ibunga.my/ms/aqiqah.html">ibunga.my</a>...</p>
+<p class="s" lang="en">Teman Mama is now <b>Ibunga</b>. Taking you to <a href="https://ibunga.my/ms/aqiqah.html">ibunga.my</a>...</p>
+</body>
+</html>

@@ -1,6 +1,0 @@
-__pycache__/
-*.pyc
-*.parquet
-.DS_Store
-site/
-centres-report.md
